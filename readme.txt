@@ -75,6 +75,13 @@ Yes. Enable "WooCommerce products" in settings and products (name, descriptions,
 
 Everything lives in your own MySQL database (three `wztai_*` tables) and, for uploaded files, your uploads directory. Uninstalling keeps the data unless you enable "purge on uninstall".
 
+== Screenshots ==
+
+1. Floating chat widget answering strictly from your knowledge base, with source links.
+2. Knowledge Base page: batch document upload (multi-select / drag & drop) and one-click site indexing.
+3. Settings: widget appearance, custom floating button icon, grounded mode and rate limit.
+4. Chat logs with hit / miss tracking to find knowledge-base gaps.
+
 == Changelog ==
 
 = 0.4.0 =
