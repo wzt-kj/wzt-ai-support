@@ -49,11 +49,14 @@ Most AI chatbots hallucinate. For product / industrial / B2B sites a wrong answe
 
 In offline mode nothing leaves your server. In API mode, the question and retrieved excerpts are sent to the AI endpoint you configure. Conversation logs are optional; visitor IPs are never stored in plain text.
 
-## About
+## About / 关于
 
-Developed and maintained by **沃之涛科技 (Wozhitao Technology)** — a WordPress studio offering website development, SEO, maintenance and custom development.
+Developed and maintained by **郑州沃之涛科技有限公司 (Wozhitao Technology)** — a professional WordPress team offering website development, SEO optimization, site maintenance and custom development.
 
-Website: https://www.seoceo.cn
+郑州沃之涛科技有限公司专业提供：WordPress 建站 · SEO 优化 · 网站维护 · 定制开发。版本持续更新，欢迎 Issue / PR。
+
+- 官网：https://www.seoceo.cn
+- 官网：https://www.rbzzz.com
 
 ## License
 
