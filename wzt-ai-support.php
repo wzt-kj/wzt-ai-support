@@ -2,7 +2,7 @@
 /**
  * Plugin Name: WZT AI Support – AI智能客服知识库
  * Description: AI智能客服机器人：从文章、页面、WooCommerce产品与上传资料构建本地RAG知识库，只按资料回答访客，绝不编造；离线可用、零成本，可选接入OpenAI兼容大模型接口。Grounded AI support chatbot with a local RAG knowledge base; answers strictly from your own content.
- * Version: 0.4.0
+ * Version: 0.5.0
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: 沃之涛科技 (Wozhitao Technology)
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'WZTAI_VERSION', '0.4.0' );
+define( 'WZTAI_VERSION', '0.5.0' );
 define( 'WZTAI_FILE', __FILE__ );
 define( 'WZTAI_DIR', plugin_dir_path( __FILE__ ) );
 define( 'WZTAI_URL', plugin_dir_url( __FILE__ ) );
@@ -37,6 +37,7 @@ require_once WZTAI_DIR . 'inc/class-wztai-rest.php';
 require_once WZTAI_DIR . 'inc/class-wztai-cron.php';
 require_once WZTAI_DIR . 'inc/class-wztai-widget.php';
 require_once WZTAI_DIR . 'inc/class-wztai-admin.php';
+require_once WZTAI_DIR . 'inc/class-wztai-telemetry.php';
 
 register_activation_hook( __FILE__, array( 'WZT_AI_Install', 'activate' ) );
 register_deactivation_hook( __FILE__, array( 'WZT_AI_Install', 'deactivate' ) );
@@ -53,5 +54,6 @@ function wztai_bootstrap() {
 	WZT_AI_Rest::init();
 	WZT_AI_Widget::init();
 	WZT_AI_Admin::init();
+	WZT_AI_Telemetry::init();
 }
 add_action( 'plugins_loaded', 'wztai_bootstrap' );

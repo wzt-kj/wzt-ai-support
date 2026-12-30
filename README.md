@@ -49,6 +49,8 @@ Most AI chatbots hallucinate. For product / industrial / B2B sites a wrong answe
 
 In offline mode nothing leaves your server. In API mode, the question and retrieved excerpts are sent to the AI endpoint you configure. Conversation logs are optional; visitor IPs are never stored in plain text.
 
+The plugin sends one **anonymous usage report** per day to the developer's server (auth.seoceo.cn): plugin/WP/PHP versions, site language, WooCommerce flag, knowledge-base document count, total chat count, and a site ID hashed from your site URL (the domain itself is never uploaded). No visitor content, no personal data. Disable it anytime under Settings → Usage statistics (anonymous). 插件每日发送一次匿名使用统计（仅版本/环境/聚合计数与哈希站点标识，不含访客数据与域名），可在设置页一键关闭。
+
 ## About / 关于
 
 Developed and maintained by **郑州沃之涛科技有限公司 (Wozhitao Technology)** — a professional WordPress team offering website development, SEO optimization, site maintenance and custom development.

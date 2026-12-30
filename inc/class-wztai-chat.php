@@ -68,6 +68,7 @@ class WZT_AI_Chat {
 			);
 		}
 
+		WZT_AI_Telemetry::count_message();
 		self::maybe_log( $session_hash, $message, $answer, $sources, $grounded, $latency );
 
 		return array(

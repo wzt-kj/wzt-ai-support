@@ -200,6 +200,7 @@ class WZT_AI_Admin {
 			'log_enabled'          => empty( $post['log_enabled'] ) ? 0 : 1,
 			'log_retention'        => isset( $post['log_retention'] ) ? max( 0, min( 365, (int) $post['log_retention'] ) ) : 30,
 			'purge_on_uninstall'   => empty( $post['purge_on_uninstall'] ) ? 0 : 1,
+			'telemetry_enabled'    => empty( $post['telemetry_enabled'] ) ? 0 : 1,
 		);
 
 		// API key: only overwrite when a non-empty value was submitted.
@@ -777,6 +778,19 @@ class WZT_AI_Admin {
 						<tr><th><?php echo esc_html( wztai_t( '对话日志', 'Chat logs' ) ); ?></th><td><label><input type="checkbox" name="log_enabled" value="1" <?php checked( $s['log_enabled'], 1 ); ?> /> <?php echo esc_html( wztai_t( '保存访客问答记录（IP 仅存哈希）', 'Store visitor Q&A (IP kept as hash only)' ) ); ?></label></td></tr>
 						<tr><th><?php echo esc_html( wztai_t( '日志保留', 'Log retention' ) ); ?></th><td><input type="number" name="log_retention" value="<?php echo (int) $s['log_retention']; ?>" min="0" max="365" /> <?php echo esc_html( wztai_t( '天，0 为永久', 'days, 0 = forever' ) ); ?></td></tr>
 						<tr><th><?php echo esc_html( wztai_t( '卸载清理', 'Uninstall purge' ) ); ?></th><td><label><input type="checkbox" name="purge_on_uninstall" value="1" <?php checked( $s['purge_on_uninstall'], 1 ); ?> /> <?php echo esc_html( wztai_t( '卸载插件时删除全部数据表（默认保留）', 'Drop all plugin tables on uninstall (kept by default)' ) ); ?></label></td></tr>
+					</table>
+				</div>
+
+				<div class="wztai-section">
+					<h2><?php echo esc_html( wztai_t( '使用统计（匿名）', 'Usage statistics (anonymous)' ) ); ?></h2>
+					<table class="form-table">
+						<tr>
+							<th><?php echo esc_html( wztai_t( '匿名统计', 'Anonymous stats' ) ); ?></th>
+							<td>
+								<label><input type="checkbox" name="telemetry_enabled" value="1" <?php checked( $s['telemetry_enabled'], 1 ); ?> /> <?php echo esc_html( wztai_t( '每日发送一次匿名使用统计，帮助开发者改进产品', 'Send one anonymous usage report per day to help the developer improve the plugin' ) ); ?></label>
+								<p class="description"><?php echo esc_html( wztai_t( '上报内容仅包含：插件版本、WordPress/PHP 版本、站点语言、是否启用 WooCommerce、知识库资料数、累计对话数，以及由站点地址哈希生成的匿名站点标识（不上传域名本身）。绝不上传访客提问、回答、IP 或任何个人信息。数据发送至开发者服务器 auth.seoceo.cn，仅用于产品统计。取消勾选即完全关闭。', 'The daily report contains only: plugin version, WordPress/PHP version, site language, whether WooCommerce is active, knowledge-base document count, total chat count, and an anonymous site ID hashed from your site URL (the domain itself is never uploaded). Visitor questions, answers, IPs and personal data are never sent. Data goes to the developer server (auth.seoceo.cn) for product statistics only. Uncheck to disable completely.' ) ); ?></p>
+							</td>
+						</tr>
 					</table>
 				</div>
 

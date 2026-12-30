@@ -41,5 +41,7 @@ foreach ( array( 'chunks', 'logs', 'docs' ) as $t ) {
 delete_option( 'wztai_settings' );
 delete_option( 'wztai_index_state' );
 delete_option( 'wztai_pending_queue' );
+delete_option( 'wztai_chat_total' );
 
 wp_clear_scheduled_hook( 'wztai_cron_tick' );
+wp_clear_scheduled_hook( 'wztai_telemetry_daily' );

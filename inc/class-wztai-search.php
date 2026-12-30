@@ -87,7 +87,9 @@ class WZT_AI_Search {
 		}
 		$table = wztai_table( 'chunks' );
 		$wpdb->hide_errors();
-		$ids = $wpdb->get_col( $wpdb->prepare( "SELECT id FROM {$table} WHERE MATCH(chunk_text) AGAINST(%s IN BOOLEAN MODE) LIMIT 60", $term ) ); // phpcs:ignore
+		// Natural language mode (not BOOLEAN): works with the ngram parser for
+		// CJK. BOOLEAN MODE returns nothing for long natural-language questions.
+		$ids = $wpdb->get_col( $wpdb->prepare( "SELECT id FROM {$table} WHERE MATCH(chunk_text) AGAINST(%s) LIMIT 60", $term ) ); // phpcs:ignore
 		$wpdb->show_errors();
 		if ( empty( $ids ) || ! is_array( $ids ) ) {
 			return array();

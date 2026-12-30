@@ -85,6 +85,7 @@ function wztai_defaults() {
 		'log_enabled'          => 1,
 		'log_retention'        => 30,                           // days, 0 = keep forever
 		'purge_on_uninstall'   => 0,                            // drop tables on uninstall
+		'telemetry_enabled'    => 1,                            // anonymous daily usage report (opt-out, disclosed on settings page)
 	);
 }
 
