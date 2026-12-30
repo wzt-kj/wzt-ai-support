@@ -1,0 +1,60 @@
+# WZT AI Support
+
+Grounded AI customer-support chatbot for WordPress. It builds a local RAG knowledge base from your posts, pages, WooCommerce products and uploaded product documents, then answers visitors **strictly from that data — never making things up**.
+
+中文简介：基于 WordPress 的"防幻觉"AI 客服插件。用你自己的文章、商品页和上传的产品资料构建本地向量知识库（RAG），机器人只按这些资料回答，资料里没有就明确拒答并引导联系你。默认离线模式零成本运行，数据全部留在你自己的服务器。
+
+[![License: GPL v2 or later](https://img.shields.io/badge/license-GPL--2.0--or--later-blue.svg)](https://www.gnu.org/licenses/gpl-2.0.html)
+
+## Why "grounded"?
+
+Most AI chatbots hallucinate. For product / industrial / B2B sites a wrong answer (voltage, size, compatibility) is a real business loss. WZT AI Support only answers from your own content:
+
+- Hybrid retrieval (vector similarity + MySQL FULLTEXT) over your knowledge base
+- Strict mode: if nothing relevant is found, the bot says so and shows your contact details
+- Source links shown with every answer
+
+## Features
+
+- **Offline mode (default)** — built-in retrieval engine, no API keys, zero cost, nothing leaves your server
+- **API mode (optional)** — any OpenAI-compatible endpoint (OpenAI, DeepSeek, Ollama, vLLM…); your key stays on your server
+- Vector knowledge base in your own MySQL (no external vector DB required)
+- Auto-index posts / pages / WooCommerce products; manual documents (TXT / Markdown / DOCX / PDF) with retrieval priority
+- Floating chat widget (position, color, name, welcome message, custom icon) + `[wztai_chatbot]` shortcode
+- Real-time chat UX: 30s timeout detection, one-click retry, offline banner, conversation persistence across page refresh
+- Batch document upload with multi-select and drag & drop
+- Rate limiting, chat logs with retention policy, visitor IPs stored as hash only
+- Bilingual admin & widget (English / 简体中文)
+
+## Requirements
+
+- WordPress 6.0+
+- PHP 7.4+
+- MySQL 5.7+ / MariaDB 10.3+ (FULLTEXT with ngram parser recommended)
+
+## Installation
+
+1. Upload the `wzt-ai-support` folder to `/wp-content/plugins/` (or install the ZIP via Plugins → Add New → Upload).
+2. Activate the plugin through the Plugins menu.
+3. Open **WZT AI 客服** in the admin sidebar, feed documents (optional) and click **Start indexing**.
+4. Configure the widget under **设置** (Settings).
+
+## Usage
+
+- Inline chat anywhere: shortcode `[wztai_chatbot]`
+- Knowledge base: Knowledge Base page → add documents → start indexing
+- Settings: widget appearance, indexing scope, grounded mode, rate limit, log retention
+
+## Privacy
+
+In offline mode nothing leaves your server. In API mode, the question and retrieved excerpts are sent to the AI endpoint you configure. Conversation logs are optional; visitor IPs are never stored in plain text.
+
+## About
+
+Developed and maintained by **沃之涛科技 (Wozhitao Technology)** — a WordPress studio offering website development, SEO, maintenance and custom development.
+
+Website: https://www.seoceo.cn
+
+## License
+
+GPL-2.0-or-later. See [LICENSE](LICENSE).
