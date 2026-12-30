@@ -1,7 +1,7 @@
 <?php
 /**
- * Plugin Name: WZT AI Support
- * Description: Grounded AI customer-support chatbot for WordPress. Builds a local RAG knowledge base from your posts, pages, WooCommerce products and uploaded product documents, then answers visitors strictly from that data - never making things up. Works offline with a built-in retrieval engine; optional OpenAI-compatible API mode.
+ * Plugin Name: WZT AI Support – AI智能客服知识库
+ * Description: AI智能客服机器人：从文章、页面、WooCommerce产品与上传资料构建本地RAG知识库，只按资料回答访客，绝不编造；离线可用、零成本，可选接入OpenAI兼容大模型接口。Grounded AI support chatbot with a local RAG knowledge base; answers strictly from your own content.
  * Version: 0.4.0
  * Requires at least: 6.0
  * Requires PHP: 7.4

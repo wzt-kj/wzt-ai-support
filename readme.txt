@@ -1,4 +1,4 @@
-=== WZT AI Support ===
+=== WZT AI Support – AI智能客服知识库 ===
 Contributors: kelerkgibo
 Tags: ai chatbot, customer support, rag, knowledge base, woocommerce
 Requires at least: 6.0
@@ -8,95 +8,115 @@ Stable tag: 0.4.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Grounded AI customer-support chatbot with a local RAG knowledge base. Answers visitors strictly from your own content - never makes things up.
+有依据（Grounded）的 AI 客服机器人：用你自己的内容构建本地知识库，只按资料回答访客，绝不编造。离线可用、零成本，可选接入大模型 API。
 
 == Description ==
 
-WZT AI Support turns your WordPress site into an AI customer-support desk. It builds a vector knowledge base (RAG) from your published content and any documents you feed it, then answers visitors **only** from that data.
+WZT AI Support 把你的 WordPress 网站变成 AI 客服台。它从你发布的内容和你投喂的文档构建向量知识库（RAG），然后**只按这些数据**回答访客。
 
-**How it works**
+**工作原理**
 
-1. Install and activate the plugin.
-2. (Optional) Feed it your product documents: paste FAQs or upload TXT / Markdown / DOCX / PDF.
-3. Click "Start indexing" to chunk and vectorize your posts, pages (and WooCommerce products, if enabled).
-4. A floating support chat appears on your site (or use the `[wztai_chatbot]` shortcode for an inline chat).
+1. 安装并启用插件。
+2. （可选）投喂产品资料：粘贴 FAQ，或上传 TXT / Markdown / DOCX / PDF。
+3. 点击「开始索引」，将文章、页面（以及启用后的 WooCommerce 产品）切块并向量化。
+4. 网站前台出现悬浮客服聊天窗（也可用 `[wztai_chatbot]` shortcode 内嵌到任意页面）。
 
-Visitors ask questions in natural language. The bot retrieves the most relevant chunks (hybrid vector + full-text search) and answers strictly from them. If the knowledge base has no answer, it says so instead of inventing one ("grounded-only" mode) and can show your contact details.
+访客用自然语言提问，机器人用混合检索（向量 + 全文）找出最相关的段落，只按这些段落回答。知识库里没有答案时，它会如实说不知道，而不是编造（"有依据回答"模式），并可以展示你配置的联系方式。
 
-**Two AI modes**
+**两种 AI 模式**
 
-* **Offline mode (default)** - built-in retrieval engine with hashing embeddings and extractive answers. No API keys, no external services, zero cost. Ideal for testing and for sites that want everything self-hosted.
-* **API mode** - connect any OpenAI-compatible endpoint (local gateways like Ollama/LM Studio/vLLM, OpenAI, DeepSeek, etc.) for real embeddings and fluent LLM answers. Your API key stays on your server.
+* **离线模式（默认）**——内置检索引擎（哈希嵌入 + 抽取式回答），无需 API key、不调用外部服务、零成本。适合先用起来，以及要求数据全部留在自己服务器的网站。
+* **API 模式**——接入任意 OpenAI 兼容接口（Ollama / LM Studio / vLLM 等本地网关、OpenAI、DeepSeek 等），获得真实嵌入向量与更流畅的大模型回答。API key 只保存在你自己服务器上。
 
-**Features**
+**功能特性**
 
-* Vector knowledge base stored in your own MySQL database (no external vector DB required).
-* Auto-indexing of posts, pages and WooCommerce products (title, descriptions, attributes, price); updated content is re-indexed automatically.
-* Manual documents with retrieval priority: pasted text/FAQ or uploaded files.
-* Grounded-only answering with source links; anti-hallucination by design.
-* Floating chat widget (position/color/name/welcome/custom icon configurable) + `[wztai_chatbot]` shortcode.
-* Custom floating button icon: upload your own logo (PNG/JPG/WebP/GIF/SVG, recommended 256×256 square) from Settings.
-* Real-time chat feedback: request timeout detection, one-click retry, offline banner, and conversation persistence across page refresh.
-* Rate limiting, conversation logs with retention policy, IP stored as hash only.
-* Bilingual UI (English / 简体中文), i18n-ready.
+* 向量知识库存你自己的 MySQL 数据库（无需外部向量数据库）。
+* 文章、页面、WooCommerce 产品（名称、描述、属性、价格）自动索引；内容更新自动重新索引。
+* 手动资料带检索优先权：粘贴文本/FAQ 或上传文件。
+* 有依据回答 + 来源链接，从设计上防幻觉。
+* 悬浮聊天窗（位置/颜色/客服名称/欢迎语/自定义图标均可配置）+ `[wztai_chatbot]` shortcode。
+* 自定义悬浮按钮图标：后台上传自己的 logo（PNG/JPG/WebP/GIF/SVG，建议 256×256 正方形）。
+* 实时聊天反馈：请求超时检测、一键重试、离线提示横幅、刷新页面不丢对话。
+* 访问限流、对话日志与保留策略，访客 IP 仅存哈希。
+* 界面中英双语（English / 简体中文），i18n-ready。
 
-**Privacy**
+**隐私**
 
-In offline mode nothing leaves your server. In API mode, the question and the retrieved excerpts are sent to the AI endpoint you configure. Conversation logs are optional and can be disabled; visitor IPs are never stored in plain text.
+离线模式下没有任何数据离开你的服务器。API 模式下，问题与检索到的段落会发送给你配置的 AI 接口。对话日志可关闭；访客 IP 绝不以明文存储。
 
-**About**
+**关于作者**
 
-WZT AI Support is developed and maintained by 沃之涛科技 (Wozhitao Technology), a WordPress studio offering website development, SEO, maintenance and custom development: https://www.seoceo.cn
+WZT AI Support 由沃之涛科技（Wozhitao Technology）开发维护——一家提供 WordPress 建站、SEO 优化、网站维护与定制开发的工作室：https://www.seoceo.cn
+
+---
+
+**English summary**
+
+WZT AI Support turns your WordPress site into an AI customer-support desk. It builds a vector knowledge base (RAG) from your published content and any documents you feed it, then answers visitors **only** from that data — grounded-only, anti-hallucination by design.
+
+* **Offline mode (default)**: built-in retrieval engine, no API keys, zero cost, nothing leaves your server.
+* **API mode**: connect any OpenAI-compatible endpoint (Ollama / LM Studio / vLLM, OpenAI, DeepSeek, etc.); your key stays on your server.
+* Auto-indexing of posts, pages and WooCommerce products; manual documents with retrieval priority; floating widget + `[wztai_chatbot]` shortcode; custom icon; rate limiting; conversation logs; bilingual UI (English / 简体中文).
+* Developed by 沃之涛科技 (Wozhitao Technology) — WordPress development, SEO, maintenance & custom development: https://www.seoceo.cn
 
 == Installation ==
 
+**中文**
+
+1. 将 `wzt-ai-support` 文件夹上传到 `/wp-content/plugins/`（或在「插件 → 安装插件」直接上传 ZIP）。
+2. 在「插件」菜单启用插件。
+3. 打开后台侧边栏「WZT AI 客服」。
+4. （可选）在知识库页上传产品资料（支持多选与拖拽批量上传）。
+5. 点击「开始索引」构建知识库。
+6. 在「设置」中配置客服窗口样式、悬浮按钮图标与行为。
+
+**English**
+
 1. Upload the `wzt-ai-support` folder to `/wp-content/plugins/` (or install the ZIP via the Plugins menu).
 2. Activate the plugin through the "Plugins" menu.
-3. Open "WZT AI 客服" in the admin sidebar.
-4. (Optional) Upload product documents on the Knowledge Base page.
-5. Click "Start indexing" to build the knowledge base from your site content.
-6. Configure the widget and behavior under "设置" (Settings).
+3. Open "WZT AI 客服" in the admin sidebar, feed optional documents, click "Start indexing", then configure the widget under Settings.
 
 == Frequently Asked Questions ==
 
-= Does it need an OpenAI account? =
+= 需要 OpenAI 账号吗？(Does it need an OpenAI account?) =
 
-No. Offline mode works entirely on your server. API mode is optional and works with any OpenAI-compatible endpoint.
+不需要。离线模式完全在你自己服务器上运行。API 模式可选，兼容任意 OpenAI 接口（含 DeepSeek 等境内模型）。
 
-= Will it invent answers? =
+= 会不会编造答案？(Will it invent answers?) =
 
-No. With strict grounded mode (default on), if the retrieved knowledge base has no relevant answer, the bot explicitly says it does not know and can point visitors to your contact details.
+不会。严格的有依据模式（默认开启）下，知识库没有相关答案时，机器人会明确说不知道，并可以引导访客查看你配置的联系方式。
 
-= Does it work with WooCommerce? =
+= 支持 WooCommerce 吗？=
 
-Yes. Enable "WooCommerce products" in settings and products (name, descriptions, attributes, price) are indexed alongside your content.
+支持。在设置中启用「WooCommerce 产品」后，产品（名称、描述、属性、价格）会与文章内容一起被索引。
 
-= Where is the data stored? =
+= 数据存在哪里？(Where is the data stored?) =
 
-Everything lives in your own MySQL database (three `wztai_*` tables) and, for uploaded files, your uploads directory. Uninstalling keeps the data unless you enable "purge on uninstall".
+全部在你自己的 MySQL 数据库（三张 `wztai_*` 表）和 uploads 目录（上传的文件）。卸载时默认保留数据，除非开启"卸载即清除"。
 
 == Screenshots ==
 
-1. Floating chat widget answering strictly from your knowledge base, with source links.
-2. Knowledge Base page: batch document upload (multi-select / drag & drop) and one-click site indexing.
-3. Settings: widget appearance, custom floating button icon, grounded mode and rate limit.
-4. Chat logs with hit / miss tracking to find knowledge-base gaps.
+1. 悬浮客服聊天窗：只按知识库回答，附来源链接。
+2. 知识库页：批量上传资料（多选/拖拽）与一键全站索引。
+3. 设置页：客服窗口样式、自定义悬浮按钮图标、有依据模式与限流。
+4. 对话日志：命中/未命中统计，帮你发现知识库缺口。
 
 == Changelog ==
 
 = 0.4.0 =
-* Added a company/service footer on admin pages (Wozhitao Technology: WordPress development, SEO, maintenance, customization - www.seoceo.cn).
-* Author link updated to www.seoceo.cn; plugin fully open source under GPL-2.0-or-later.
+* 后台页面底部新增公司服务卡片（沃之涛科技：WordPress 建站 / SEO 优化 / 网站维护 / 定制开发，www.seoceo.cn）。
+* 作者链接更新为 www.seoceo.cn；插件完全开源（GPL-2.0-or-later）。
+* 仓库描述改为中英双语（中文为主）。
 
 = 0.3.1 =
-* Batch document uploads on the Knowledge Base page: multi-select and drag & drop, per-file progress and results.
-* Fixed the admin "Start indexing" AJAX nonce field name (was silently failing).
+* 知识库页批量上传资料：多选 + 拖拽，逐文件进度与结果。
+* 修复后台「开始索引」AJAX nonce 字段名（此前静默失败）。
 
 = 0.3.0 =
-* Custom floating button icon: upload your own logo (PNG / JPG / WebP / GIF / SVG, recommended 256×256 square, max 2MB) from Settings; graceful fallback to the default icon.
+* 自定义悬浮按钮图标：后台上传自己的 logo（PNG/JPG/WebP/GIF/SVG，建议 256×256 正方形，≤2MB），加载失败自动回退默认图标。
 
 = 0.2.0 =
-* Admin & widget UI redesign (cards, badges, gradient FAB, dark mode). Real-time chat feedback: 30s timeout detection, failed-message retry, offline banner, conversation persistence across page refresh. Fixed admin assets never loading (wrong hook suffixes) and widget panel positioning.
+* 后台与聊天窗 UI 全面改版（卡片、徽章、渐变悬浮按钮、暗色模式）。实时反馈：30 秒超时检测、失败重试、离线横幅、刷新页面不丢对话。修复后台样式脚本未加载与聊天面板定位问题。
 
 = 0.1.0 =
-* Initial release: RAG knowledge base (posts/pages/products/manual documents), hybrid vector + full-text retrieval, offline and OpenAI-compatible API modes, grounded-only chat, floating widget + shortcode, admin pages (knowledge base, settings, logs), rate limiting and log retention.
+* 首个版本：RAG 知识库（文章/页面/产品/手动资料）、向量+全文混合检索、离线与 OpenAI 兼容 API 两种模式、有依据聊天、悬浮窗 + shortcode、后台管理三页、限流与日志保留。
