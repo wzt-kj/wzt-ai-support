@@ -47,6 +47,7 @@ register_deactivation_hook( __FILE__, array( 'WZT_AI_Install', 'deactivate' ) );
  * @return void
  */
 function wztai_bootstrap() {
+	load_plugin_textdomain( 'wzt-ai-support', false, dirname( plugin_basename( __FILE__ ) ) . '/languages/' );
 	WZT_AI_Indexer::init();
 	WZT_AI_Cron::init();
 	WZT_AI_Rest::init();

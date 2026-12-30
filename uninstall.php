@@ -19,6 +19,20 @@ if ( ! $purge ) {
 
 global $wpdb;
 
+// Remove uploaded document files so no orphans remain in the uploads directory.
+$doc_paths = $wpdb->get_col( "SELECT file_path FROM {$wpdb->prefix}wztai_docs WHERE file_path <> ''" ); // phpcs:ignore
+foreach ( (array) $doc_paths as $path ) {
+	if ( $path && file_exists( $path ) ) {
+		@unlink( $path );
+	}
+}
+
+// Remove the custom floating button icon if one was uploaded.
+$icon_path = isset( $settings['fab_icon_path'] ) ? $settings['fab_icon_path'] : '';
+if ( $icon_path && file_exists( $icon_path ) ) {
+	@unlink( $icon_path );
+}
+
 foreach ( array( 'chunks', 'logs', 'docs' ) as $t ) {
 	$table = $wpdb->prefix . 'wztai_' . $t;
 	$wpdb->query( "DROP TABLE IF EXISTS {$table}" ); // phpcs:ignore

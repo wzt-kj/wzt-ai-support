@@ -1,4 +1,4 @@
-# WZT AI Support
+# WZT AI Support – AI智能客服知识库
 
 Grounded AI customer-support chatbot for WordPress. It builds a local RAG knowledge base from your posts, pages, WooCommerce products and uploaded product documents, then answers visitors **strictly from that data — never making things up**.
 

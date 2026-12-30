@@ -1,6 +1,6 @@
 === WZT AI Support – AI智能客服知识库 ===
 Contributors: kelerkgibo
-Tags: ai chatbot, customer support, rag, knowledge base, woocommerce
+Tags: ai, chatbot, customer-support, knowledge-base, rag, woocommerce
 Requires at least: 6.0
 Tested up to: 6.9
 Requires PHP: 7.4
