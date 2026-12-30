@@ -1,16 +1,18 @@
-=== WZT AI Support – AI智能客服知识库 ===
+=== WZT AI Support ===
 Contributors: kelerkgibo
-Tags: ai, chatbot, customer-support, knowledge-base, rag, woocommerce
+Tags: ai, chatbot, customer-support, knowledge-base, woocommerce
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.5.0
+Stable tag: 1.0.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-有依据（Grounded）的 AI 客服机器人：用你自己的内容构建本地知识库，只按资料回答访客，绝不编造。离线可用、零成本，可选接入大模型 API。
+Grounded AI support chatbot: build a local knowledge base from your own content and answer visitors strictly from it. Offline-ready, zero-cost.
 
 == Description ==
+
+有依据（Grounded）的 AI 客服机器人：用你自己的内容构建本地知识库，只按资料回答访客，绝不编造。离线可用、零成本，可选接入大模型 API。
 
 WZT AI Support 把你的 WordPress 网站变成 AI 客服台。它从你发布的内容和你投喂的文档构建向量知识库（RAG），然后**只按这些数据**回答访客。
 
@@ -104,6 +106,10 @@ WZT AI Support turns your WordPress site into an AI customer-support desk. It bu
 4. 对话日志：命中/未命中统计，帮你发现知识库缺口。
 
 == Changelog ==
+
+= 1.0.0 =
+* 首个提交至 wordpress.org 官方插件目录的正式版本：功能完整、中英双语、离线可用、零成本。
+* 包含 0.5.0 的匿名使用统计（完整披露、可一键关闭）与中文全文检索修复。
 
 = 0.5.0 =
 * 新增匿名使用统计（每日一次，默认开启、设置页可一键关闭）：仅上报版本/环境/聚合计数与哈希站点标识，不含任何访客数据与域名，用于开发者了解插件使用情况。

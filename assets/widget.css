@@ -181,6 +181,11 @@
 
 .wztai-msg {
 	display: flex;
+	/* Column so the sources box stacks under the bubble instead of
+	   becoming a second flex item that squashes the bubble (its nowrap
+	   links have a huge min-content width). */
+	flex-direction: column;
+	align-items: flex-start;
 	margin-bottom: 12px;
 	animation: wztai-msg-in 0.25s ease-out;
 }
@@ -188,7 +193,8 @@
 	from { opacity: 0; transform: translateY(8px); }
 	to { opacity: 1; transform: translateY(0); }
 }
-.wztai-msg.is-user { justify-content: flex-end; }
+.wztai-msg.is-user { align-items: flex-end; }
+.wztai-msg .wztai-sources { width: 100%; }
 
 .wztai-bubble {
 	max-width: 84%;

@@ -322,7 +322,8 @@ class WZT_AI_Indexer {
 			if ( $left <= 0 ) {
 				break;
 			}
-			$ids = $wpdb->get_col( $wpdb->prepare( // phpcs:ignore
+			// phpcs:disable WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- table name is a fixed literal from wztai_table(); all values use placeholders.
+			$ids = $wpdb->get_col( $wpdb->prepare(
 				"SELECT p.ID FROM {$wpdb->posts} p
 				LEFT JOIN " . wztai_table( 'chunks' ) . " c ON c.source_type=%s AND c.source_id=p.ID
 				WHERE p.post_type=%s AND p.post_status='publish' AND c.id IS NULL
@@ -331,6 +332,7 @@ class WZT_AI_Indexer {
 				$t,
 				$left
 			) );
+			// phpcs:enable WordPress.DB.PreparedSQL.NotPrepared
 			foreach ( (array) $ids as $id ) {
 				$out[] = array( $t, (int) $id );
 			}
@@ -347,13 +349,15 @@ class WZT_AI_Indexer {
 		global $wpdb;
 		$n = 0;
 		foreach ( self::source_types() as $t ) {
-			$n += (int) $wpdb->get_var( $wpdb->prepare( // phpcs:ignore
+			// phpcs:disable WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- table name is a fixed literal from wztai_table(); all values use placeholders.
+			$n += (int) $wpdb->get_var( $wpdb->prepare(
 				"SELECT COUNT(*) FROM {$wpdb->posts} p
 				LEFT JOIN " . wztai_table( 'chunks' ) . " c ON c.source_type=%s AND c.source_id=p.ID
 				WHERE p.post_type=%s AND p.post_status='publish' AND c.id IS NULL",
 				$t,
 				$t
 			) );
+			// phpcs:enable WordPress.DB.PreparedSQL.NotPrepared
 		}
 		return $n;
 	}

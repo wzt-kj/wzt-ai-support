@@ -79,8 +79,9 @@ class WZT_AI_Cron {
 		if ( $days <= 0 ) {
 			return;
 		}
-		$wpdb->query( $wpdb->prepare( // phpcs:ignore
-			'DELETE FROM ' . wztai_table( 'logs' ) . ' WHERE created_at < DATE_SUB(NOW(), INTERVAL %d DAY)',
+		$wpdb->query( $wpdb->prepare( // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter -- table name is a fixed literal from wztai_table(); values use placeholders.
+			// Table name is a fixed literal from wztai_table(); all values use placeholders.
+			'DELETE FROM ' . wztai_table( 'logs' ) . ' WHERE created_at < DATE_SUB(NOW(), INTERVAL %d DAY)', // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 			$days
 		) );
 	}

@@ -10,32 +10,32 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 	exit;
 }
 
-$settings = get_option( 'wztai_settings', array() );
-$purge    = is_array( $settings ) && ! empty( $settings['purge_on_uninstall'] );
+$wztai_settings = get_option( 'wztai_settings', array() );
+$wztai_purge    = is_array( $wztai_settings ) && ! empty( $wztai_settings['purge_on_uninstall'] );
 
-if ( ! $purge ) {
+if ( ! $wztai_purge ) {
 	return;
 }
 
 global $wpdb;
 
 // Remove uploaded document files so no orphans remain in the uploads directory.
-$doc_paths = $wpdb->get_col( "SELECT file_path FROM {$wpdb->prefix}wztai_docs WHERE file_path <> ''" ); // phpcs:ignore
-foreach ( (array) $doc_paths as $path ) {
-	if ( $path && file_exists( $path ) ) {
-		@unlink( $path );
+$wztai_doc_paths = $wpdb->get_col( "SELECT file_path FROM {$wpdb->prefix}wztai_docs WHERE file_path <> ''" ); // phpcs:ignore
+foreach ( (array) $wztai_doc_paths as $wztai_path ) {
+	if ( $wztai_path && file_exists( $wztai_path ) ) {
+		wp_delete_file( $wztai_path );
 	}
 }
 
 // Remove the custom floating button icon if one was uploaded.
-$icon_path = isset( $settings['fab_icon_path'] ) ? $settings['fab_icon_path'] : '';
-if ( $icon_path && file_exists( $icon_path ) ) {
-	@unlink( $icon_path );
+$wztai_icon_path = isset( $wztai_settings['fab_icon_path'] ) ? $wztai_settings['fab_icon_path'] : '';
+if ( $wztai_icon_path && file_exists( $wztai_icon_path ) ) {
+	wp_delete_file( $wztai_icon_path );
 }
 
-foreach ( array( 'chunks', 'logs', 'docs' ) as $t ) {
-	$table = $wpdb->prefix . 'wztai_' . $t;
-	$wpdb->query( "DROP TABLE IF EXISTS {$table}" ); // phpcs:ignore
+foreach ( array( 'chunks', 'logs', 'docs' ) as $wztai_t ) {
+	$wztai_table = $wpdb->prefix . 'wztai_' . $wztai_t;
+	$wpdb->query( "DROP TABLE IF EXISTS {$wztai_table}" ); // phpcs:ignore
 }
 
 delete_option( 'wztai_settings' );

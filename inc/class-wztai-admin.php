@@ -209,7 +209,7 @@ class WZT_AI_Admin {
 		}
 
 		wztai_save_settings( $patch );
-		wp_redirect( add_query_arg( array( 'page' => 'wzt-ai-settings', 'updated' => '1' ), admin_url( 'admin.php' ) ) );
+		wp_safe_redirect( add_query_arg( array( 'page' => 'wzt-ai-settings', 'updated' => '1' ), admin_url( 'admin.php' ) ) );
 		exit;
 	}
 
@@ -310,7 +310,7 @@ class WZT_AI_Admin {
 			if ( $is_ajax ) {
 				wp_send_json_error( array( 'message' => wztai_t( '请粘贴内容或选择文件', 'Please paste content or choose a file' ) ), 400 );
 			}
-			wp_redirect( add_query_arg( array( 'page' => 'wzt-ai-support', 'msg' => 'empty' ), admin_url( 'admin.php' ) ) );
+			wp_safe_redirect( add_query_arg( array( 'page' => 'wzt-ai-support', 'msg' => 'empty' ), admin_url( 'admin.php' ) ) );
 			exit;
 		}
 
@@ -335,7 +335,7 @@ class WZT_AI_Admin {
 		} else {
 			$msg = 'added_many:' . $ok . ':' . $fail;
 		}
-		wp_redirect( add_query_arg( array( 'page' => 'wzt-ai-support', 'msg' => $msg ), admin_url( 'admin.php' ) ) );
+		wp_safe_redirect( add_query_arg( array( 'page' => 'wzt-ai-support', 'msg' => $msg ), admin_url( 'admin.php' ) ) );
 		exit;
 	}
 
@@ -349,8 +349,9 @@ class WZT_AI_Admin {
 	 */
 	protected static function collect_upload_files() {
 		$out = array();
-		// Nonce already verified by the caller.
-		if ( isset( $_FILES['files'] ) && is_array( $_FILES['files']['name'] ) ) { // phpcs:ignore
+		// Nonce already verified by the caller (check_admin_referer wztai_add_doc).
+		// phpcs:disable WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput -- caller verifies the nonce; $_FILES entries are validated (error codes checked, move_uploaded_file guards tmp_name).
+		if ( isset( $_FILES['files'] ) && is_array( $_FILES['files']['name'] ) ) {
 			foreach ( array_keys( $_FILES['files']['name'] ) as $i ) {
 				$err = isset( $_FILES['files']['error'][ $i ] ) ? (int) $_FILES['files']['error'][ $i ] : UPLOAD_ERR_NO_FILE; // phpcs:ignore
 				if ( UPLOAD_ERR_NO_FILE === $err ) {
@@ -364,9 +365,10 @@ class WZT_AI_Admin {
 					'size'     => isset( $_FILES['files']['size'][ $i ] ) ? (int) $_FILES['files']['size'][ $i ] : 0, // phpcs:ignore
 				);
 			}
-		} elseif ( isset( $_FILES['file'] ) && is_array( $_FILES['file'] ) ) { // phpcs:ignore
+		} elseif ( isset( $_FILES['file'] ) && is_array( $_FILES['file'] ) ) {
 			$out[] = $_FILES['file'];
 		}
+		// phpcs:enable WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput
 		return $out;
 	}
 
@@ -445,7 +447,7 @@ class WZT_AI_Admin {
 			}
 		}
 
-		wp_redirect( add_query_arg( array( 'page' => 'wzt-ai-support', 'msg' => $op . '_' . $id ), admin_url( 'admin.php' ) ) );
+		wp_safe_redirect( add_query_arg( array( 'page' => 'wzt-ai-support', 'msg' => $op . '_' . $id ), admin_url( 'admin.php' ) ) );
 		exit;
 	}
 
@@ -480,7 +482,7 @@ class WZT_AI_Admin {
 		check_admin_referer( 'wztai_clear_logs' );
 		global $wpdb;
 		$wpdb->query( 'TRUNCATE TABLE ' . wztai_table( 'logs' ) ); // phpcs:ignore
-		wp_redirect( add_query_arg( array( 'page' => 'wzt-ai-logs', 'msg' => 'cleared' ), admin_url( 'admin.php' ) ) );
+		wp_safe_redirect( add_query_arg( array( 'page' => 'wzt-ai-logs', 'msg' => 'cleared' ), admin_url( 'admin.php' ) ) );
 		exit;
 	}
 
@@ -733,7 +735,7 @@ class WZT_AI_Admin {
 					</table>
 					<h3 class="wztai-subhead"><?php echo esc_html( wztai_t( '悬浮按钮图标', 'Floating button icon' ) ); ?></h3>
 					<div class="wztai-icon-box">
-						<span class="wztai-icon-preview" id="wztai-icon-preview"><?php echo self::fab_icon_preview_html( $s['fab_icon_url'] ); ?></span>
+						<span class="wztai-icon-preview" id="wztai-icon-preview"><?php echo self::fab_icon_preview_html( $s['fab_icon_url'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fab_icon_preview_html() escapes the URL with esc_url(); the fallback SVG is a static literal. ?></span>
 						<div class="wztai-icon-controls">
 							<p><input type="file" id="wztai-icon-file" accept=".png,.jpg,.jpeg,.webp,.gif,.svg" /></p>
 							<p>

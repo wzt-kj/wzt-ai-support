@@ -1,8 +1,8 @@
 <?php
 /**
- * Plugin Name: WZT AI Support – AI智能客服知识库
+ * Plugin Name: WZT AI Support
  * Description: AI智能客服机器人：从文章、页面、WooCommerce产品与上传资料构建本地RAG知识库，只按资料回答访客，绝不编造；离线可用、零成本，可选接入OpenAI兼容大模型接口。Grounded AI support chatbot with a local RAG knowledge base; answers strictly from your own content.
- * Version: 0.5.0
+ * Version: 1.0.0
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: 沃之涛科技 (Wozhitao Technology)
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'WZTAI_VERSION', '0.5.0' );
+define( 'WZTAI_VERSION', '1.0.0' );
 define( 'WZTAI_FILE', __FILE__ );
 define( 'WZTAI_DIR', plugin_dir_path( __FILE__ ) );
 define( 'WZTAI_URL', plugin_dir_url( __FILE__ ) );
@@ -48,7 +48,8 @@ register_deactivation_hook( __FILE__, array( 'WZT_AI_Install', 'deactivate' ) );
  * @return void
  */
 function wztai_bootstrap() {
-	load_plugin_textdomain( 'wzt-ai-support', false, dirname( plugin_basename( __FILE__ ) ) . '/languages/' );
+	// Translations auto-load since WP 4.6 when the text domain matches the
+	// plugin slug (wordpress.org), so load_plugin_textdomain() is not needed.
 	WZT_AI_Indexer::init();
 	WZT_AI_Cron::init();
 	WZT_AI_Rest::init();
